@@ -1,0 +1,6 @@
+vendor_id,vendor_name,energy_type,price_per_unit,reliability_score,contract_duration_months,past_incidents,region
+V001,PowerGrid Corp,Electricity,6.5,8.9,36,0,West
+V002,GreenVolt Energy,Solar,5.8,8.1,24,1,South
+V003,CoalGen Ltd,Coal,4.9,6.2,48,3,East
+V004,WindFlow Pvt Ltd,Wind,6.1,8.7,36,0,North
+V005,GasLine Energy,Gas,7.0,7.5,12,2,West

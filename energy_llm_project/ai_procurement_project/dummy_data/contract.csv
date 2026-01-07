@@ -1,0 +1,5 @@
+contract_id,vendor_id,contract_value,penalty_clause,termination_clause,ai_risk_level
+C001,V001,950000,Yes,Yes,Green
+C002,V002,900000,No,Yes,Amber
+C003,V003,870000,No,No,Red
+C004,V004,980000,Yes,Yes,Green

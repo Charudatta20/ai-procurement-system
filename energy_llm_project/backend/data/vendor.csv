@@ -1,0 +1,26 @@
+vendor_id,vendor_name,experience_years,on_time_delivery,quality_rating,compliance_score,risk_flag
+V001,ABC Infra,10,92,4.5,88,Low
+V002,XYZ Projects,6,75,3.8,65,Medium
+V003,BuildTech Ltd,3,60,3.2,55,High
+V004,Omega Constructions,12,95,4.8,92,Low
+V005,Delta Works,5,70,3.5,60,Medium
+V006,Sunrise Builders,8,85,4.1,80,Low
+V007,UrbanEdge Infra,4,65,3.4,58,High
+V008,PrimeStruct Pvt Ltd,9,88,4.2,83,Low
+V009,GreenBuild Co,7,78,3.9,70,Medium
+V010,NextGen Constructions,2,55,3.0,50,High
+V011,MetroBuild Ltd,11,90,4.6,89,Low
+V012,RapidInfra,6,72,3.7,67,Medium
+V013,CoreStone Builders,10,93,4.7,91,Low
+V014,AlphaWorks,3,62,3.3,57,High
+V015,BlueSky Projects,8,82,4.0,78,Medium
+V016,Vision Infra,9,87,4.3,84,Low
+V017,EarthLine Builders,5,68,3.6,63,Medium
+V018,IronClad Constructions,12,96,4.9,94,Low
+V019,BuildRight Corp,4,64,3.2,56,High
+V020,SmartBuild Pvt Ltd,7,79,3.9,72,Medium
+V021,Everest Infra,10,91,4.5,87,Low
+V022,UrbanNest Builders,6,74,3.7,66,Medium
+V023,FastTrack Constructions,2,58,3.1,52,High
+V024,StonePeak Infra,9,86,4.2,82,Low
+V025,Vertex Builders,5,69,3.5,61,Medium

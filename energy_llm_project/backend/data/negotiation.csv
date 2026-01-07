@@ -1,0 +1,5 @@
+negotiation_id,bid_id,vendor_id,initial_price,requested_price,delivery_days,priority
+N001,B001,V001,480000,450000,30,High
+N002,B002,V002,450000,420000,45,Medium
+N003,B003,V003,500000,470000,25,High
+N004,B004,V004,470000,460000,35,Low

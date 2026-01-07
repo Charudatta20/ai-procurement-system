@@ -1,0 +1,6 @@
+bid_id,rfq_id,vendor_id,quoted_price,delivery_days,warranty_months,penalty_clause
+B001,R001,V001,480000,30,12,Yes
+B002,R001,V002,450000,45,10,No
+B003,R001,V003,500000,25,8,Yes
+B004,R001,V004,470000,35,12,Yes
+B005,R001,V005,520000,20,6,No
