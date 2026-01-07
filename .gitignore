@@ -4,3 +4,4 @@ Add-Content .gitignore "*.env"
 Add-Content .gitignore "venv/"
 Add-Content .gitignore ".env"
 Add-Content .gitignore ".ipynb_checkpoints/"
+venv/
