@@ -1,37 +1,42 @@
 import pandas as pd
+from intent_parser.fraud.fraud_intent_parser import parse_fraud_intent
 
 DATA_PATH = "data/invoice.csv"
 
-def detect_invoice_fraud():
+def detect_invoice_fraud(user_query: str = ""):
     df = pd.read_csv(DATA_PATH)
 
-    # 1️⃣ Duplicate invoice detection
-    df["is_duplicate"] = df.duplicated(
-        subset=["vendor_id", "contract_id", "invoice_amount"],
+    # Duplicate detection (based on available columns)
+    df["duplicate_flag"] = df.duplicated(
+        subset=["vendor_id", "invoice_amount"],
         keep=False
     )
 
-    # 2️⃣ Amount anomaly detection (simple statistical rule)
-    mean_amount = df["invoice_amount"].mean()
-    std_amount = df["invoice_amount"].std()
+    # Anomaly detection (safe)
+    std = df["invoice_amount"].std()
+    if std == 0 or pd.isna(std):
+        df["anomaly_score"] = 0
+    else:
+        df["anomaly_score"] = (
+            (df["invoice_amount"] - df["invoice_amount"].mean()) / std
+        )
 
-    df["is_amount_anomaly"] = df["invoice_amount"] > (mean_amount + 2 * std_amount)
+    # -------- Intent Parsing --------
+    intent = parse_fraud_intent(user_query)
 
-    # 3️⃣ Fraud risk label
-    def fraud_risk(row):
-        if row["is_duplicate"] or row["is_amount_anomaly"]:
-            return "High"
-        return "Low"
+    if intent["only_duplicates"]:
+        df = df[df["duplicate_flag"]]
 
-    df["fraud_risk"] = df.apply(fraud_risk, axis=1)
+    if intent["high_anomaly"]:
+        df = df[df["anomaly_score"].abs() > 2]
 
     return df[
         [
             "invoice_id",
             "vendor_id",
             "invoice_amount",
-            "is_duplicate",
-            "is_amount_anomaly",
-            "fraud_risk",
+            "duplicate_flag",
+            "anomaly_score",
+            "payment_status",
         ]
     ].to_dict(orient="records")
